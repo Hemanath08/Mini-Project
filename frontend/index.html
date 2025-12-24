@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberShield - Web Vulnerability Scanner</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="screen active">
+        <div class="login-container">
+            <div class="cyber-header">
+                <div class="scanner-line"></div>
+                <h1><i class="fas fa-shield-alt"></i> CYBERSHIELD SCANNER</h1>
+                <div class="scanner-line"></div>
+            </div>
+            
+            <!-- Login Form -->
+            <div class="form-container active" id="loginFormContainer">
+                <div class="hacker-text" id="loginQuote">"The only truly secure system is one that is powered off, cast in a block of concrete and sealed in a lead-lined room with armed guards."</div>
+                
+                <form id="loginForm">
+                    <div class="input-group">
+                        <i class="fas fa-user-secret"></i>
+                        <input type="text" id="username" placeholder="Enter your username" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <i class="fas fa-key"></i>
+                        <input type="password" id="password" placeholder="Enter your password" required>
+                    </div>
+                    
+                    <button type="submit" class="cyber-button">
+                        <span class="button-text">ACCESS SYSTEM</span>
+                        <span class="button-glow"></span>
+                    </button>
+                    
+                    <div class="form-footer">
+                        <p>Don't have an account? <a href="#" id="showRegister">Register here</a></p>
+                    </div>
+                    
+                    <div class="demo-credentials">
+                        <p><i class="fas fa-info-circle"></i> Demo Credentials:</p>
+                        <p>Username: <span class="cred-text">admin</span> | Password: <span class="cred-text">admin123</span></p>
+                        <p>Username: <span class="cred-text">scanner</span> | Password: <span class="cred-text">scan123</span></p>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Register Form -->
+            <div class="form-container" id="registerFormContainer">
+                <div class="hacker-text" id="registerQuote">"Security is not a product, but a process."</div>
+                
+                <form id="registerForm">
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="regUsername" placeholder="Choose a username" required>
+                        <div class="validation-icon" id="usernameCheck"></div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="regEmail" placeholder="Enter your email" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <i class="fas fa-key"></i>
+                        <input type="password" id="regPassword" placeholder="Create a password" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <i class="fas fa-key"></i>
+                        <input type="password" id="regConfirmPassword" placeholder="Confirm password" required>
+                    </div>
+                    
+                    <div class="password-strength">
+                        <div class="strength-bar">
+                            <div class="strength-fill" id="passwordStrength"></div>
+                        </div>
+                        <span class="strength-text" id="passwordStrengthText">Password strength</span>
+                    </div>
+                    
+                    <button type="submit" class="cyber-button">
+                        <span class="button-text">CREATE ACCOUNT</span>
+                        <span class="button-glow"></span>
+                    </button>
+                    
+                    <div class="form-footer">
+                        <p>Already have an account? <a href="#" id="showLogin">Login here</a></p>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="cyber-footer">
+                <p>CYBERSECURITY IS A SHARED RESPONSIBILITY</p>
+                <div class="pulse-dot"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Scanner Screen -->
+    <div id="scannerScreen" class="screen">
+        <header class="cyber-header-main">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <h1>CYBERSHIELD <span class="gradient-text">VULNERABILITY SCANNER</span></h1>
+            </div>
+            <div class="user-info">
+                <span id="currentUser">Admin</span>
+                <button id="logoutBtn" class="cyber-button-small">
+                    <i class="fas fa-sign-out-alt"></i> LOGOUT
+                </button>
+            </div>
+        </header>
+        
+        <div class="container">
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-crosshairs"></i> SCANNER</h3>
+                    <button class="sidebar-btn active" id="newScanBtn">
+                        <i class="fas fa-search"></i> New Scan
+                    </button>
+                    <button class="sidebar-btn" id="historyBtn">
+                        <i class="fas fa-history"></i> Scan History
+                    </button>
+                </div>
+                
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-chart-bar"></i> STATISTICS</h3>
+                    <div class="stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Scans Today</span>
+                            <span class="stat-value">4</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Critical Vulns</span>
+                            <span class="stat-value critical">12</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Protected</span>
+                            <span class="stat-value safe">87%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-terminal"></i> QUOTE OF THE DAY</h3>
+                    <div class="quote-box">
+                        <p id="dynamicQuote">"Privacy is not something that I'm merely entitled to, it's an absolute prerequisite."</p>
+                        <p class="quote-author">- Marlon Brando</p>
+                    </div>
+                </div>
+            </aside>
+            
+            <main class="main-content">
+                <!-- New Scan Section -->
+                <section id="newScanSection" class="content-section active">
+                    <div class="section-header">
+                        <h2><i class="fas fa-satellite-dish"></i> NEW VULNERABILITY SCAN</h2>
+                        <p>Enter a target URL to initiate security assessment</p>
+                    </div>
+                    
+                    <div class="scan-input-area">
+                        <div class="url-input-container">
+                            <i class="fas fa-globe"></i>
+                            <input type="text" id="targetUrl" placeholder="example.com or www.example.com or https://example.com" required>
+                            <button id="startScanBtn" class="cyber-button">
+                                <i class="fas fa-play"></i> START SCAN
+                            </button>
+                        </div>
+                        
+                        <div class="url-examples">
+                            <p><i class="fas fa-lightbulb"></i> Examples: example.com, www.example.com, https://example.com, http://localhost:3000</p>
+                        </div>
+                        
+                        <div class="scan-options">
+                            <h3><i class="fas fa-cogs"></i> SCAN OPTIONS</h3>
+                            <div class="options-grid">
+                                <div class="option">
+                                    <input type="checkbox" id="option1" checked>
+                                    <label for="option1">SQL Injection Tests</label>
+                                </div>
+                                <div class="option">
+                                    <input type="checkbox" id="option2" checked>
+                                    <label for="option2">XSS Tests</label>
+                                </div>
+                                <div class="option">
+                                    <input type="checkbox" id="option3" checked>
+                                    <label for="option3">CSRF Tests</label>
+                                </div>
+                                <div class="option">
+                                    <input type="checkbox" id="option4" checked>
+                                    <label for="option4">Authentication Tests</label>
+                                </div>
+                                <div class="option">
+                                    <input type="checkbox" id="option5">
+                                    <label for="option5">DoS Tests</label>
+                                </div>
+                                <div class="option">
+                                    <input type="checkbox" id="option6" checked>
+                                    <label for="option6">Information Disclosure</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="scan-progress-container" id="scanProgressContainer" style="display: none;">
+                        <h3><i class="fas fa-spinner fa-spin"></i> SCANNING IN PROGRESS</h3>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <div class="progress-text">
+                            <span id="progressText">Initializing scanner...</span>
+                            <span id="progressPercent">0%</span>
+                        </div>
+                        <div class="scan-details">
+                            <div class="scan-step">
+                                <i class="fas fa-check complete"></i>
+                                <span>Target Verification</span>
+                            </div>
+                            <div class="scan-step">
+                                <i class="fas fa-spinner fa-spin active"></i>
+                                <span>Vulnerability Detection</span>
+                            </div>
+                            <div class="scan-step">
+                                <i class="fas fa-circle"></i>
+                                <span>Security Headers Check</span>
+                            </div>
+                            <div class="scan-step">
+                                <i class="fas fa-circle"></i>
+                                <span>Report Generation</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="results-container" id="resultsContainer" style="display: none;">
+                        <div class="results-header">
+                            <h3><i class="fas fa-file-alt"></i> SCAN RESULTS</h3>
+                            <div class="results-actions">
+                                <button id="exportPdfBtn" class="cyber-button-small">
+                                    <i class="fas fa-file-pdf"></i> EXPORT PDF
+                                </button>
+                                <button id="newScanAgainBtn" class="cyber-button-small">
+                                    <i class="fas fa-redo"></i> NEW SCAN
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="scan-info">
+                            <p><strong>Scanned URL:</strong> <span id="scannedUrl"></span></p>
+                            <p><strong>Scan Date:</strong> <span id="scanDate"></span></p>
+                        </div>
+                        
+                        <div class="results-summary">
+                            <div class="summary-card critical">
+                                <h4>CRITICAL</h4>
+                                <span id="criticalCount">0</span>
+                            </div>
+                            <div class="summary-card high">
+                                <h4>HIGH</h4>
+                                <span id="highCount">0</span>
+                            </div>
+                            <div class="summary-card medium">
+                                <h4>MEDIUM</h4>
+                                <span id="mediumCount">0</span>
+                            </div>
+                            <div class="summary-card low">
+                                <h4>LOW</h4>
+                                <span id="lowCount">0</span>
+                            </div>
+                            <div class="summary-card total">
+                                <h4>TOTAL</h4>
+                                <span id="totalCount">0</span>
+                            </div>
+                        </div>
+                        
+                        <div class="vulnerabilities-list" id="vulnerabilitiesList">
+                            <!-- Vulnerabilities will be populated here -->
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- History Section -->
+                <section id="historySection" class="content-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-history"></i> SCAN HISTORY</h2>
+                        <p>Previous vulnerability scan reports</p>
+                    </div>
+                    
+                    <div class="history-container">
+                        <table class="cyber-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Target URL</th>
+                                    <th>Vulnerabilities</th>
+                                    <th>Critical</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyTable">
+                                <!-- History will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+        
+        <footer class="cyber-footer-main">
+            <div class="footer-content">
+                <p><i class="fas fa-code"></i> CYBERSHIELD VULNERABILITY SCANNER v2.0 | FOR EDUCATIONAL PURPOSES ONLY</p>
+                <div class="system-status">
+                    <span class="status-indicator active"></span>
+                    <span>SYSTEM STATUS: OPERATIONAL</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <script src="js/auth.js"></script>
+    <script src="js/scanner.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
